@@ -1,4 +1,4 @@
-# VIGIL: graph-coloring masked inference for label-free detection and localization of stealthy false data injection attacks
+# VIGIL: graph imputation for label-free pinpointing of false data injection attacks in IoT power grids
 
 VIGIL detects and localizes false data injection attacks (FDIAs) on the IoT telemetry of a
 power grid without attack labels in training or calibration. A proper coloring of the grid
