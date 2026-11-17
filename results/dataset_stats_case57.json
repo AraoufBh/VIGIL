@@ -1,0 +1,50 @@
+{
+  "chrono_sizes": {
+    "cal": 2872,
+    "test": 8824,
+    "train": 20440,
+    "val": 2968
+  },
+  "e5_k1_mean_true_buses": 3.2941616766467066,
+  "e5_k2_mean_true_buses": 6.43937125748503,
+  "e5_k4_mean_true_buses": 12.490269461077844,
+  "e5_k8_mean_true_buses": 22.556137724550897,
+  "kcl_noisy_rms": 0.007501782234779518,
+  "split_sizes": {
+    "cal": 3320,
+    "test": 6680,
+    "train": 21648,
+    "val": 3320
+  },
+  "system": "case57",
+  "test_F1": {
+    "frac_no_effect": 0.0,
+    "mean_cost": 8.976047904191617,
+    "mean_true_buses": 8.108532934131736,
+    "n": 1336
+  },
+  "test_F2": {
+    "frac_no_effect": 0.20209580838323354,
+    "mean_cost": 56.339071856287426,
+    "mean_true_buses": 3.592814371257485,
+    "n": 1336
+  },
+  "test_F3": {
+    "frac_no_effect": 0.002245508982035928,
+    "mean_cost": 9.880239520958083,
+    "mean_true_buses": 8.280688622754491,
+    "n": 1336
+  },
+  "test_F4": {
+    "frac_no_effect": 0.0037425149700598802,
+    "mean_cost": 6.2043413173652695,
+    "mean_true_buses": 5.690119760479042,
+    "n": 1336
+  },
+  "test_F5": {
+    "frac_no_effect": 0.0,
+    "mean_cost": 2.0261976047904193,
+    "mean_true_buses": 2.0261976047904193,
+    "n": 1336
+  }
+}

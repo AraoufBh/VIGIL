@@ -1,0 +1,45 @@
+# Experiments run by scripts/06_train_experiments.py.
+# - Learned baselines: iteration budget of VIGIL on each system, three configurations per
+#   system, selected on validation AUROC against F1 and F4 attacks (seed 0).
+# - VIGIL-GNN: the selected VIGIL configuration without the ridge base.
+# - Ablation on IEEE 118 at the full training budget of the selected configuration.
+# - Chronological split (training January to July, validation August, calibration
+#   September, test October to December) for the drift study.
+budget: {case14: 3000, case57: 2000, case118: 2000}
+baselines:
+  USAD:
+    - {tag: q1, hp: {window: 5, latent: 32, alpha: 0.5}}
+    - {tag: q2, hp: {window: 5, latent: 32, alpha: 0.9}}
+    - {tag: q3, hp: {window: 8, latent: 64, alpha: 0.5}}
+  GDN:
+    - {tag: q1, hp: {topk: 10, emb: 32}}
+    - {tag: q2, hp: {topk: 20, emb: 32}}
+    - {tag: q3, hp: {topk: 10, emb: 64}}
+  TranAD:
+    - {tag: q1, hp: {window: 8, d_model: 64}}
+    - {tag: q2, hp: {window: 8, d_model: 128}}
+    - {tag: q3, hp: {window: 4, d_model: 64}}
+  CR-GAE:
+    - {tag: q1, hp: {hidden: 32, order: 3}}
+    - {tag: q2, hp: {hidden: 64, order: 3}}
+    - {tag: q3, hp: {hidden: 32, order: 2}}
+  ARMA-GNN:
+    - {tag: q1, hp: {hidden: 64, layers: 2}}
+    - {tag: q2, hp: {hidden: 64, layers: 3}}
+    - {tag: q3, hp: {hidden: 128, layers: 2}}
+  DLLD:
+    - {tag: q1, hp: {c1: 32, c2: 64}}
+    - {tag: q2, hp: {c1: 16, c2: 32}}
+    - {tag: q3, hp: {c1: 64, c2: 128}}
+ablation118:
+  seeds: [0]   # the AUROC standard deviation of the reference model over five seeds is below 0.001
+  variants:
+    no-mask: {masking: none}
+    random-mask: {masking: random}
+    no-kcl-loss: {lambda_kcl: 0.0}
+    no-kcl-proj: {kcl_project: false}
+    uniform-adj: {adjacency: uniform}
+    no-temporal: {temporal: false, edge_history: false}
+    homoscedastic: {hetero: false}
+chrono:
+  methods: [VIGIL, VIGIL-linear, BDD]

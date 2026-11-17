@@ -1,0 +1,37 @@
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=11mm}, vigil axis,
+  width=0.52\columnwidth, height=0.5\columnwidth]
+\nextgroupplot[xlabel={Steps since onset $k$}, ylabel={TPR at $\alpha=0.01$}, xtick={1,8,16,24}, ymin=0, ymax=1.02,
+  legend to name=fig3_persistentLegend, legend columns=3, legend style={/tikz/every even column/.append style={column sep=3pt}}]
+\addlegendimage{m vigil}\addlegendentry{VIGIL}
+\addlegendimage{m linear}\addlegendentry{VIGIL-linear}
+\addlegendimage{m fase}\addlegendentry{FASE}
+\addlegendimage{m bdd}\addlegendentry{BDD-$\chi^2$}
+\addlegendimage{m gdn}\addlegendentry{GDN}
+\addlegendimage{m tranad}\addlegendentry{TranAD}
+\addlegendimage{m arma}\addlegendentry{ARMA GNN}
+\addplot[m arma] table[x=x,y=arma]{\tabEpStep};
+\addplot[m tranad] table[x=x,y=tranad]{\tabEpStep};
+\addplot[m gdn] table[x=x,y=gdn]{\tabEpStep};
+\addplot[m bdd] table[x=x,y=bdd]{\tabEpStep};
+\addplot[m fase] table[x=x,y=fase]{\tabEpStep};
+\addplot[m linear] table[x=x,y=linear]{\tabEpStep};
+\addplot[m vigil] table[x=x,y=vigil]{\tabEpStep};
+\nextgroupplot[xlabel={Steps since onset $k$}, ylabel={TPR at $\alpha=0.01$}, xtick={1,8,16,24}, ymin=0, ymax=1.02,]
+\addplot[m arma] table[x=x,y=arma]{\tabEpRamp};
+\addplot[m tranad] table[x=x,y=tranad]{\tabEpRamp};
+\addplot[m gdn] table[x=x,y=gdn]{\tabEpRamp};
+\addplot[m bdd] table[x=x,y=bdd]{\tabEpRamp};
+\addplot[m fase] table[x=x,y=fase]{\tabEpRamp};
+\addplot[m linear] table[x=x,y=linear]{\tabEpRamp};
+\addplot[m vigil] table[x=x,y=vigil]{\tabEpRamp};
+\end{groupplot}
+\node[font=\footnotesize] at ($(group c1r1.south)+(0,-11mm)$) {(a)};
+\node[font=\footnotesize] at ($(group c2r1.south)+(0,-11mm)$) {(b)};
+\end{tikzpicture}\\[1mm]
+\pgfplotslegendfromname{fig3_persistentLegend}
+\caption{Persistent F1 attacks on IEEE 118: TPR at $\alpha=0.01$ at the $k$-th attacked step of (a) step episodes and (b) ramps over 24 steps.}
+\label{fig:persist}
+\end{figure}

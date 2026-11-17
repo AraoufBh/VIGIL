@@ -1,0 +1,28 @@
+\begin{table}[!t]
+\caption{Baseline Implementations}
+\label{tab:baselines}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{threeparttable}
+\begin{tabular}{@{}p{0.15\columnwidth}p{0.62\columnwidth}p{0.15\columnwidth}@{}}
+\toprule
+Method & Implementation and grid & Selected \\
+\midrule
+BDD-$\chi^2$ & AC WLS (Gauss-Newton), score $J(\hat{\mathbf{x}})$; bus: largest normalized residual & n/a \\
+FASE & WLS estimates of $W$ past steps, Holt smoothing ($a$, $b$), normalized innovations; grid ($a$/$b$/aggregation) 1: 1/0/mean; 2: 0.8/0.2/mean; 3: 0.8/0.2/top-3 & 3 / 3 / 3 \\
+BDD+FASE & Fisher combination of the BDD and FASE p-values against clean validation scores & n/a \\
+IForest & current values and first differences; no bus scores; grid (n\_estimators, max\_samples, max\_features) 1: 200/256/1.0; 2: 200/1024/1.0; 3: 400/256/0.5 & 2 / 2 / 2 \\
+USAD & window ending at $t$, min-max scaling, sigmoid decoders, hidden 256; grid (window, latent, alpha) 1: 5/32/0.5; 2: 5/32/0.9; 3: 8/64/0.5 & 2 / 2 / 2 \\
+GDN & forecast from 5 past steps, top-$k$ learned graph, max normalized error; grid (topk, emb) 1: 10/32; 2: 20/32; 3: 10/64 & 3 / 3 / 3 \\
+TranAD & window ending at $t$, input projection to $d_{\mathrm{model}}$, no meta learning (ample training data); grid (window, d\_model) 1: 8/64; 2: 8/128; 3: 4/64 & 2 / 2 / 2 \\
+CR-GAE & Chebyshev convolution, gated recurrent unit, attention; 7 features per bus; grid (hidden, order) 1: 32/3; 2: 64/3; 3: 32/2 & 2 / 1 / 3 \\
+ARMA GNN$^{\ast}$ & 2 stacks, 2 iterations per ARMA layer; graph and bus heads; grid (hidden, layers) 1: 64/2; 2: 64/3; 3: 128/2 & 3 / 1 / 1 \\
+DLLD$^{\ast}$ & two 1-D convolution blocks, multilabel bus outputs; no BDD stage; grid (c1, c2) 1: 32/64; 2: 16/32; 3: 64/128 & 1 / 1 / 2 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\scriptsize
+\item[] Selected configuration per system: IEEE 14 / 57 / 118.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,108 @@
+{
+  "case118": {
+    "BDD": {
+      "hp": {},
+      "n_runs": 1,
+      "tag": "c1",
+      "val_auroc": 0.7456368395267818
+    },
+    "IForest": {
+      "hp": {
+        "max_features": 1.0,
+        "max_samples": 1024,
+        "n_estimators": 200
+      },
+      "n_runs": 3,
+      "tag": "c2",
+      "val_auroc": 0.5262041388445347
+    },
+    "VIGIL": {
+      "hp": {
+        "edge_history": true,
+        "eval_every": 500,
+        "iters": 2000,
+        "linear_base": true
+      },
+      "n_runs": 3,
+      "tag": "v9",
+      "val_auroc": 0.971786770576281
+    },
+    "VIGIL-linear": {
+      "hp": {},
+      "n_runs": 1,
+      "tag": "c1",
+      "val_auroc": 0.9655406263608652
+    }
+  },
+  "case14": {
+    "BDD": {
+      "hp": {},
+      "n_runs": 1,
+      "tag": "c1",
+      "val_auroc": 0.7414360756278126
+    },
+    "IForest": {
+      "hp": {
+        "max_features": 1.0,
+        "max_samples": 1024,
+        "n_estimators": 200
+      },
+      "n_runs": 3,
+      "tag": "c2",
+      "val_auroc": 0.6680257929307591
+    },
+    "VIGIL": {
+      "hp": {
+        "d": 64,
+        "edge_history": true,
+        "eval_every": 500,
+        "iters": 3000,
+        "linear_base": true
+      },
+      "n_runs": 7,
+      "tag": "v11",
+      "val_auroc": 0.980191927347946
+    },
+    "VIGIL-linear": {
+      "hp": {},
+      "n_runs": 1,
+      "tag": "c1",
+      "val_auroc": 0.9776383773043984
+    }
+  },
+  "case57": {
+    "BDD": {
+      "hp": {},
+      "n_runs": 1,
+      "tag": "c1",
+      "val_auroc": 0.7211913920743214
+    },
+    "IForest": {
+      "hp": {
+        "max_features": 1.0,
+        "max_samples": 1024,
+        "n_estimators": 200
+      },
+      "n_runs": 3,
+      "tag": "c2",
+      "val_auroc": 0.5712831370663376
+    },
+    "VIGIL": {
+      "hp": {
+        "edge_history": true,
+        "eval_every": 500,
+        "iters": 2000,
+        "linear_base": true
+      },
+      "n_runs": 1,
+      "tag": "v10",
+      "val_auroc": 0.9620226765495719
+    },
+    "VIGIL-linear": {
+      "hp": {},
+      "n_runs": 1,
+      "tag": "c1",
+      "val_auroc": 0.9555348653650747
+    }
+  }
+}

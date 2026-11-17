@@ -1,0 +1,30 @@
+\begin{table}[!t]
+\caption{Computational Cost on IEEE 118}
+\label{tab:eff}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Params & Train (s) & Size (kB) & Latency (ms) \\
+\midrule
+BDD-$\chi^2$ & 0 & 0 & 0 & 16.95 \\
+FASE & 0 & 0 & 0 & 3.31 \\
+IForest & 0 & 1 & 7355 & 11.03 \\
+USAD & 4\,339\,076 & 296 & 16955 & 4.77 \\
+GDN & 75\,201 & 469 & 298 & 11.25 \\
+TranAD & 995\,914 & 150 & 3909 & 5.40 \\
+CR-GAE & 9\,160 & 224 & 95 & 4.26 \\
+ARMA GNN$^{\ast}$ & 43\,202 & 123 & 228 & 0.59 \\
+DLLD$^{\ast}$ & 2\,277\,878 & 126 & 8901 & 0.62 \\
+VIGIL-GNN & 127\,694 & 672 & 574 & 9.03 \\
+VIGIL-linear & 143\,084 & 3 & 559 & 4.75 \\
+VIGIL (ours) & 270\,778 & 679 & 1133 & 10.70 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\scriptsize
+\item[] Seed 0. Parameters include the ridge coefficients; training time with two or three processes sharing two cores; latency: median single-thread time per step, including bus p-values and BH; 0: not applicable.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

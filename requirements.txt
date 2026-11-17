@@ -1,0 +1,13 @@
+numpy==2.4.6
+scipy==1.18.1
+pandas==2.3.3
+scikit-learn==1.9.1
+networkx==3.7
+pandapower==3.5.6
+simbench==1.6.3
+numba==0.68.1
+llvmlite==0.50.0
+PyYAML==6.0.3
+tqdm==4.70.1
+pytest==9.1.1
+torch==2.15.0

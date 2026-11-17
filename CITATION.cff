@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "VIGIL: Graph-Coloring Masked Inference for Label-Free Detection and Localization of Stealthy False Data Injection Attacks in IoT Power Grids"
+authors:
+  - family-names: Bahi
+    given-names: Abderaouf
+    affiliation: "LIMA Laboratory, Chadli Bendjedid El Tarf University"
+version: 1.0.0
+license: MIT

@@ -1,0 +1,36 @@
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[vigil axis, height=0.56\columnwidth, xlabel={Nominal level $\alpha$}, ylabel={Empirical FPR (test)},
+  xmin=0.0008, xmax=0.13, ymin=0.0004, ymax=0.3, legend to name=calibLegendA, legend columns=2, legend style={/tikz/every even column/.append style={column sep=4pt}}]
+\addplot[name path=chi, draw=none, forget plot] table[x=alpha,y=chi]{\tabCalib};
+\addplot[name path=clo, draw=none, forget plot] table[x=alpha,y=clo]{\tabCalib};
+\addplot[gray!15, forget plot] fill between[of=chi and clo];
+\addplot[name path=hi, draw=none, forget plot] table[x=alpha,y=hi]{\tabCalib};
+\addplot[name path=lo, draw=none, forget plot] table[x=alpha,y=lo]{\tabCalib};
+\addplot[gray!35, forget plot] fill between[of=hi and lo];
+\addplot[black!60, thin, domain=0.0008:0.13, samples=2, forget plot] {x};
+\addplot[m vigil] table[x=alpha,y=conf]{\tabCalib}; \addlegendentry{VIGIL, conformal}
+\addplot[m vigilfix] table[x=alpha,y=trainq]{\tabCalib}; \addlegendentry{VIGIL, training quantile}
+\addplot[m bdd] table[x=alpha,y=bdd]{\tabCalib}; \addlegendentry{BDD, $\chi^2$ quantile}
+\addplot[m gae] table[x=alpha,y=gae]{\tabCalib}; \addlegendentry{CR-GAE, Gaussian rule}
+\end{loglogaxis}
+\end{tikzpicture}\\[0.5mm]
+\pgfplotslegendfromname{calibLegendA}\\[0.5mm]
+{\footnotesize (a)}\\[2mm]
+\begin{tikzpicture}
+\begin{axis}[vigil axis, height=0.42\columnwidth, xlabel={Test week (October to December)}, ylabel={Weekly FPR},
+  scaled y ticks=false, yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+  ymin=0, xmin=0.5, xmax=14.5, legend to name=calibLegendB, legend columns=2, legend style={/tikz/every even column/.append style={column sep=4pt}}]
+\addplot[black!60, thin, domain=0:20, samples=2, forget plot] {0.01};
+\addplot[okVerm, solid, line width=1.1pt, mark=*] table[x=x,y=vigilf]{\tabChrono};\addlegendentry{VIGIL, fixed}
+\addplot[okVerm, dashed, line width=0.9pt, mark=o, mark options={solid}] table[x=x,y=vigilr]{\tabChrono};\addlegendentry{VIGIL, rolling}
+\addplot[okBlue, solid, line width=1.1pt, mark=square*] table[x=x,y=linearf]{\tabChrono};\addlegendentry{VIGIL-linear, fixed}
+\addplot[okBlue, dashed, line width=0.9pt, mark=square, mark options={solid}] table[x=x,y=linearr]{\tabChrono};\addlegendentry{VIGIL-linear, rolling}
+\end{axis}
+\end{tikzpicture}\\[0.5mm]
+\pgfplotslegendfromname{calibLegendB}\\[0.5mm]
+{\footnotesize (b)}
+\caption{False alarm calibration on IEEE 118: (a) empirical versus nominal FPR; (b) weekly FPR at $\alpha=0.01$ on the chronological split.}
+\label{fig:calib}
+\end{figure}

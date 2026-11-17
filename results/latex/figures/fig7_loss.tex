@@ -1,0 +1,19 @@
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[vigil axis, height=0.46\columnwidth, xlabel={Loss rate $p$}, ylabel={AUROC}, xtick={0,0.1,0.2,0.3}, xticklabels={0,0.1,0.2,0.3},
+  legend to name=fig7_lossLegend, legend columns=4, legend style={/tikz/every even column/.append style={column sep=4pt}}]
+\addlegendimage{m vigil}\addlegendentry{VIGIL}
+\addlegendimage{m arma}\addlegendentry{ARMA GNN}
+\addlegendimage{m gdn}\addlegendentry{GDN}
+\addlegendimage{m tranad}\addlegendentry{TranAD}
+\addplot[m tranad] table[x=x,y=tranad]{\tabLoss};
+\addplot[m gdn] table[x=x,y=gdn]{\tabLoss};
+\addplot[m arma] table[x=x,y=arma]{\tabLoss};
+\addplot[m vigil] table[x=x,y=vigil]{\tabLoss};
+\end{axis}
+\end{tikzpicture}\\[0.5mm]
+\pgfplotslegendfromname{fig7_lossLegend}
+\caption{AUROC on IEEE 118 versus the telemetry loss rate.}
+\label{fig:loss}
+\end{figure}

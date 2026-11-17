@@ -1,0 +1,31 @@
+\begin{table}[!t]
+\caption{Bus-Level Localization on IEEE 118}
+\label{tab:loc}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{threeparttable}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Method & P & R & F1 & FDR & FDR$_1$ & Tgt. & $\emptyset$ \\
+\midrule
+BDD & 0.246 & 0.186 & 0.212 & 0.266 & 0.158 & 0.344 & 0.558 \\
+FASE & 0.264 & 0.140 & 0.183 & 0.052 & 0.046 & 0.158 & 0.598 \\
+BDD+FASE & 0.269 & 0.234 & 0.250 & 0.244 & 0.141 & 0.379 & 0.467 \\
+USAD & 0.496 & 0.159 & 0.240 & 0.069 & 0.062 & 0.168 & 0.537 \\
+GDN & 0.327 & 0.153 & 0.209 & 0.047 & 0.041 & 0.165 & 0.588 \\
+TranAD & 0.165 & 0.292 & 0.211 & 0.259 & 0.226 & 0.299 & 0.456 \\
+CR-GAE & 0.361 & 0.217 & 0.271 & 0.166 & 0.051 & 0.214 & 0.577 \\
+ARMA GNN$^{\ast}$ & \underline{0.908} & 0.193 & 0.319 & \underline{0.034} & \underline{0.015} & 0.165 & 0.670 \\
+DLLD$^{\ast}$ & \textbf{0.917} & 0.204 & 0.334 & \textbf{0.033} & \textbf{0.009} & 0.169 & 0.677 \\
+\midrule
+VIGIL-GNN & 0.560 & 0.351 & 0.431 & 0.266 & 0.076 & 0.467 & 0.231 \\
+VIGIL-linear & 0.564 & \textbf{0.546} & \underline{0.555} & 0.265 & 0.063 & \underline{0.600} & 0.207 \\
+VIGIL (ours) & 0.607 & \underline{0.539} & \textbf{0.571} & 0.284 & 0.079 & \textbf{0.613} & 0.167 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\scriptsize
+\item[] BH at every attacked step ($q=0.1$), all families, five seeds. P, R, F1: pooled precision, recall, and F1; FDR: mean FDP; FDR$_1$: flags outside the one-hop region of the falsified gateways; Tgt.: recall of the state targets; $\emptyset$: fraction of empty sets; $^{\ast}$: native outputs above 0.5.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

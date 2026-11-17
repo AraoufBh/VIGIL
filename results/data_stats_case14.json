@@ -1,0 +1,24 @@
+{
+  "color_sizes": [
+    6,
+    4,
+    4
+  ],
+  "der_energy_share": 0.04266195638423782,
+  "failed": 0,
+  "mean_load_mw": 104.98875855182533,
+  "n_branch": 20,
+  "n_bus": 14,
+  "n_channels": 122,
+  "n_colors": 3,
+  "n_der": 2,
+  "n_gen": 4,
+  "n_heatpump_loads": 1,
+  "n_loads": 11,
+  "peak_load_mw": 259.0,
+  "pf_ms_per_step": 17.382389752156964,
+  "pf_seconds": 610.7476463317871,
+  "retries": 0,
+  "steps": 35136,
+  "system": "case14"
+}

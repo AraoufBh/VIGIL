@@ -1,0 +1,5 @@
+# Overlay for `make quick`: IEEE 14 only, ten simulated weeks, one seed, short training.
+data: {max_steps: 6720}
+model: {iters: 300, eval_every: 100}
+baselines: {iters: 200}
+eval: {seeds_main: [0], seeds_aux: [0], bootstrap: 100}

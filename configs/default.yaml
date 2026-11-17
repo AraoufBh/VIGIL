@@ -1,0 +1,53 @@
+seed: 0
+data:
+  steps_per_day: 96
+  profile_seed: 11
+  noise_seed: 23
+  attack_seed: 101
+  category_probs: {household: 0.45, commercial: 0.35, agricultural: 0.10, heatpump: 0.10}
+  heatpump_max_fraction: 0.10
+  ar_coef: 0.95
+  ar_std: 0.01
+  der_fraction: 0.20
+  der_capacity_ratio: 0.30
+  noise_rel: 0.01
+  noise_floor_pq: 0.002
+  noise_vm: 0.002
+  window: 8
+  attack_fraction: 0.20
+model:
+  d: 48
+  layers: 3
+  window: 8
+  edge_history: false
+  linear_base: false
+  mask_ratio: [0.15, 0.45]
+  drop_max: 0.10
+  full_mask_prob: 0.25
+  forecast_pass: false
+  lambda_kcl: 0.1
+  kcl_project: true
+  hetero: true
+  temporal: true
+  adjacency: admittance
+  masking: coloring
+  lr: 2.0e-3
+  weight_decay: 1.0e-4
+  batch: 64
+  iters: 1500
+  eval_every: 250
+  pass_combine: mean
+score:
+  topq: 3
+  aggregate: topq
+conformal:
+  alpha: 0.01
+  alphas: [0.001, 0.005, 0.01, 0.02, 0.05, 0.1]
+  q_fdr: 0.1
+baselines:
+  iters: 1000
+eval:
+  seeds_main: [0, 1, 2, 3, 4]
+  seeds_aux: [0, 1, 2]
+  bootstrap: 1000
+  threads: 1

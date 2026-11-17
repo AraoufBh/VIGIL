@@ -1,0 +1,23 @@
+# Validation runs on seed 0, ranked by validation AUROC against F1 and F4 attacks.
+# The VIGIL runs record the design decisions of the method; "systems" restricts a run.
+# The learned baselines are tuned with equal budgets in configs/experiments.yaml.
+VIGIL:
+  - {tag: v1, systems: [case14], hp: {iters: 1500}}
+  - {tag: v2, systems: [case14], hp: {iters: 1500, forecast_pass: true}}
+  - {tag: v3, systems: [case14], hp: {iters: 3000, eval_every: 500}}
+  - {tag: v4, systems: [case14], hp: {iters: 3000, eval_every: 500, d: 64}}
+  - {tag: v5, systems: [case14], hp: {iters: 3000, eval_every: 500, edge_history: true}}
+  - {tag: v6, systems: [case14], hp: {iters: 3000, eval_every: 500, edge_history: true, linear_base: true}}
+  - {tag: v7, systems: [case118], hp: {iters: 2000, eval_every: 500}}
+  - {tag: v8, systems: [case118], hp: {iters: 2000, eval_every: 500, edge_history: true}}
+  - {tag: v9, systems: [case118], hp: {iters: 2000, eval_every: 500, edge_history: true, linear_base: true}}
+  - {tag: v10, systems: [case57], hp: {iters: 2000, eval_every: 500, edge_history: true, linear_base: true}}
+  - {tag: v11, systems: [case14], hp: {iters: 3000, eval_every: 500, edge_history: true, linear_base: true, d: 64}}
+VIGIL-linear:
+  - {tag: c1, hp: {}}
+BDD:
+  - {tag: c1, hp: {}}
+IForest:
+  - {tag: c1, hp: {n_estimators: 200, max_samples: 256, max_features: 1.0}}
+  - {tag: c2, hp: {n_estimators: 200, max_samples: 1024, max_features: 1.0}}
+  - {tag: c3, hp: {n_estimators: 400, max_samples: 256, max_features: 0.5}}

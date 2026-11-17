@@ -1,0 +1,36 @@
+\begin{table}[!t]
+\caption{Systems and Data Statistics}
+\label{tab:data}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Quantity & IEEE 14 & IEEE 57 & IEEE 118 \\
+\midrule
+Buses $n$ / branches $m$ & 14 / 20 & 57 / 80 & 118 / 186 \\
+Channels $D$ & 122 & 491 & 1\,098 \\
+Redundancy $D/(2n-1)$ & 4.5 & 4.3 & 4.7 \\
+Colors $K$ (largest class) & 3 (6) & 3 (24) & 4 (45) \\
+Loads / DER units & 11 / 2 & 42 / 8 & 99 / 20 \\
+DER energy share (\%) & 4.3 & 16.2 & 3.4 \\
+Power flow time (ms/step) & 17.4 & 18.4 & 19.3 \\
+Training steps & 21\,648 & 21\,648 & 21\,648 \\
+Validation / calibration steps & 3\,320 / 3\,320 & 3\,320 / 3\,320 & 3\,320 / 3\,320 \\
+Test steps (clean) & 6\,680 & 6\,680 & 6\,680 \\
+F1R target buses & 8 & 35 & 54 \\
+F1: falsified gateways / targets & 7.4 / 2.5 & 8.1 / 2.5 & 9.3 / 2.5 \\
+F1R: falsified gateways / targets & 7.3 / 2.5 & 7.7 / 2.5 & 8.1 / 2.5 \\
+F2: falsified gateways / targets & 4.6 / 4.0 & 3.6 / 3.8 & 7.9 / 4.0 \\
+F3: falsified gateways / targets & 8.3 / 4.5 & 8.3 / 4.5 & 10.4 / 4.5 \\
+F6: falsified gateways / targets & 6.6 / 2.0 & 7.1 / 2.0 & 7.8 / 2.0 \\
+F4: falsified gateways / targets & 5.0 / 5.3 & 5.7 / 6.2 & 6.2 / 6.4 \\
+F5: falsified gateways / targets & 2.0 / 2.0 & 2.0 / 2.0 & 2.0 / 2.0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\scriptsize
+\item[] One year at 15-minute resolution; each test family attacks 20\% of the test steps; falsified gateways and targets are means per attacked step.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
